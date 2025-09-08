@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BuildHero Material Estimator</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+        input, button { padding: 10px; margin-top: 10px; width: 100%; }
+        #result { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Material Estimator</h1>
+    <label>Room Width (ft): <input type="number" id="width"></label><br>
+    <label>Room Length (ft): <input type="number" id="length"></label><br>
+    <button onclick="estimate()">Estimate Materials</button>
+    <div id="result"></div>
+
+    <script>
+        function estimate() {
+            const width = parseFloat(document.getElementById('width').value);
+            const length = parseFloat(document.getElementById('length').value);
+            if (isNaN(width) || isNaN(length)) {
+                document.getElementById('result').innerHTML = "Enter valid dimensions.";
+                return;
+            }
+            const area = width * length;
+            const drywall = Math.ceil(area / 32);  // assuming 4x8 sheets
+            const paint = Math.ceil(area / 350);   // 1 gallon per 350 sq ft
+            const studs = Math.ceil((width + length) * 2 / 1.5);  // every 16 inches
+
+            document.getElementById('result').innerHTML =
+                `<h3>Estimated Materials:</h3>
+                <ul>
+                    <li>Drywall Sheets: ${drywall}</li>
+                    <li>Gallons of Paint: ${paint}</li>
+                    <li>2x4 Studs: ${studs}</li>
+                </ul>`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+
+BuildHero™ ZIP - Instructions
+
+1. estimator.html
+   - Open in any browser (Chrome, Firefox, Android, Chromebook)
+   - Input room width and length
+   - See estimated drywall, paint, and studs needed
+
+2. investor_pitch_deck.pdf
+   - Generic project pitch deck
+   - Editable with PDF editor or Canva
+
+3. mockups/
+   - UI preview images for dashboard, upload portal, and guide
+
+4. assets/
+   - Logo and icon placeholders
